@@ -1,6 +1,6 @@
-Project: Smart Mutation Analyzer & Protein Impact Visualizer
-📌 Description
+Smart Mutation Analyzer & Protein Impact Visualizer
 
+📌 Description
 This project analyzes genomic variants to assess their functional impact on genes and proteins. It uses a TSV file extracted from the UCSC Genome Browser (aligned to GRCh38) as input data.
 
 The pipeline is divided into two main components:
@@ -12,13 +12,9 @@ Builds on the annotated data to analyze how mutations affect protein and gene-le
 
 This project demonstrates an integrated understanding of the central dogma (DNA → RNA → protein) and the biological consequences of genetic mutations.
 
-Requirements
-Python
-Plotly
-OS 
+Requirements: Python, Plotly, and OS 
 
-Install Plotly using:
-pip install plotly
+Install Plotly using: pip install plotly
 
 Usage
 Ensure all required input files are in the same directory.
