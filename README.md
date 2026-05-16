@@ -1,30 +1,83 @@
-Smart Mutation Analyzer & Protein Impact Visualizer
+# Smart Mutation Analyzer and Protein Impact Visualizer
 
-📌 Description
-This project analyzes genomic variants to assess their functional impact on genes and proteins. It uses a TSV file extracted from the UCSC Genome Browser (aligned to GRCh38) as input data.
+This project is a Python-based pipeline for analyzing genomic variants and exploring their possible impact on genes and proteins, with a focus on BRCA1-related mutations associated with breast cancer.
 
-The pipeline is divided into two main components:
+The idea behind the project was to build a more transparent and interpretable workflow that follows the biological process from DNA → RNA → Protein instead of relying only on ready-made annotation tools.
 
-Variant Annotation (Esraa’s module):
-Processes genomic variants and extracts key information such as mutation severity, clinical significance, amino acid changes, and genomic regions.
-Protein & Gene Impact Analysis (Menatalla’s module):
-Builds on the annotated data to analyze how mutations affect protein and gene-level chemical properties. The results are visualized through interactive HTML outputs, including gene and protein maps.
+---
 
-This project demonstrates an integrated understanding of the central dogma (DNA → RNA → protein) and the biological consequences of genetic mutations.
+## What the project does
 
-Requirements: Python, Plotly, and OS 
+* Reads aligned genomic variants
+* Maps variants to coding regions (CDS)
+* Performs DNA to RNA transcription
+* Translates RNA into protein sequence
+* Compares reference and mutated proteins
+* Classifies mutation types and severity
+* Visualizes mutations at gene and protein levels
 
-Install Plotly using: pip install plotly
+## Mutation Types Detected
 
-Usage
-Ensure all required input files are in the same directory.
-Run the combined pipeline (both Esraa’s and Menatalla’s modules).
-Note:
-Esraa’s module can run independently.
-Menatalla’s module requires the output from Esraa’s module.
+The pipeline identifies:
 
-Output
-Annotated mutation data
-Gene-level visualization
+* Synonymous mutations
+* Missense mutations
+* Nonsense mutations
+* Frameshift mutations
+
+It also estimates mutation severity and predicts potential clinical risk based on the affected region and mutation type.
+
+## Input Files
+
+The pipeline requires:
+
+* Reference chromosome FASTA file
+* GTF annotation file
+* Variant alignment TSV file
+
+For this project:
+
+* Chromosome 17 was used
+* GRCh38 annotation was used
+* Variant alignment data was obtained from UCSC Genome Browser tools
+
+## Visualization
+
+The project includes visualization for both gene-level and protein-level mutation mapping.
+
+### Gene-Level Visualization
+
+* Shows mutation positions within coding regions
+* Repeated mutations are highlighted as hotspots
+* Marker size reflects mutation severity
+
+### Protein-Level Visualization
+
+* Maps amino acid changes on the protein sequence
+* Highlights clustered mutations and hotspot regions
+* Helps visualize possible functional impact
+
+## Main Concepts Used
+
+* Python
+* Computational Biology
+* Genomics
+* Variant Annotation
+* DNA/RNA/Protein modeling
+* Data visualization
+
+## Notes
+
+This project was developed mainly for learning and exploration purposes. One of the main goals was to better understand how mutations can affect proteins and how genomic variants can be interpreted computationally.
+
+Instead of depending completely on external annotation tools, several steps such as transcription, translation, and mutation classification were implemented manually to make the pipeline easier to understand and follow.
+
+## Possible Future Improvements
+
+* Support for more chromosomes
+* Integration with disease databases
+* Protein domain annotation
+* Machine learning-based pathogenicity prediction
+* Improved interactive visualization
 Protein-level visualization
 HTML interactive reports
